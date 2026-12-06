@@ -15,10 +15,9 @@ android {
         versionName "1.0"
     }
 
-    // --- ДОБАВЛЯЕМ БЛОК ПОДПИСИ ---
     signingConfigs {
         release {
-            storeFile file("debug.keystore")
+            storeFile rootProject.file("debug.keystore") // Ищем ключ в корне проекта
             storePassword "android"
             keyAlias "androiddebugkey"
             keyPassword "android"
@@ -28,7 +27,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.release // Подписываем релиз
+            signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

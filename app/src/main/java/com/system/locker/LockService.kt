@@ -33,14 +33,13 @@ class LockService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        // Запускаем как Foreground Service, чтобы система не убила
         startForeground(1, buildNotification())
         showLockScreen()
         return START_STICKY
     }
 
     private fun showLockScreen() {
-        if (view != null) return // Уже показан
+        if (view != null) return
 
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -116,7 +115,7 @@ class LockService : Service() {
             @Suppress("DEPRECATION") Notification.Builder(this)
 
         return b.setContentTitle("System Locker")
-            .setContentText("Экран заблокирован")
+            .setContentText("Работает")
             .setSmallIcon(android.R.drawable.ic_menu_view)
             .build()
     }
